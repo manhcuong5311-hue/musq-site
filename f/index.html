@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Add me on MUSQ</title>
+<meta name="description" content="Here's my MUSQ friend code. Add me to see each other's workouts, cheer each other on and keep a streak going. MUSQ is free on iPhone.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08090a">
+<meta name="format-detection" content="telephone=no">
+<!-- No og:url or canonical: the shared link carries the code (/f/?i=CODE) and must stay the link people open. -->
+<meta property="og:site_name" content="MUSQ">
+<meta property="og:title" content="Add me on MUSQ">
+<meta property="og:description" content="Here's my MUSQ friend code. Add me to see each other's workouts, cheer each other on and keep a streak going. MUSQ is free on iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://musq.app/exercises/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Add me on MUSQ">
+<meta name="twitter:description" content="Here's my MUSQ friend code. Add me to see each other's workouts, cheer each other on and keep a streak going. MUSQ is free on iPhone.">
+<meta name="twitter:image" content="https://musq.app/exercises/assets/og-guide.jpg">
+<meta name="apple-itunes-app" content="app-id=6816021196">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/exercises/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/exercises/assets/icon-180.png">
+<link rel="stylesheet" href="/exercises/assets/style.css?v=4">
+<style>
+  /* The MUSQ Friends invite page (2026-12-05): https://musq.app/f/?i=CODE,
+     the link the app shares. Older links (/f/CODE) reach it through 404.html. */
+  [hidden] { display: none !important; }
+  .inv { max-width: 720px; padding-top: 40px; }
+  .inv h1 { font-size: clamp(34px, 7.4vw, 54px); letter-spacing: -.03em; margin: 14px 0; }
+  .inv .lead { max-width: 56ch; }
+  .inv h2 { font-size: clamp(22px, 3vw, 28px); margin: 48px 0 16px; }
+  /* The state is set before the page draws (the script in <head>); without
+     scripts there is none, and the page asks for the code instead. */
+  #invite, #missing, .miss, .bad { display: none; }
+  html[data-state="invite"] #invite,
+  html:not([data-state="invite"]) #missing { display: block; }
+  html[data-state="missing"] .miss,
+  html[data-state="invalid"] .bad { display: inline; }
+  html[data-state] .nojs { display: none; }
+  .code-card {
+    margin-top: 28px; padding: clamp(20px, 4vw, 30px);
+    display: grid; gap: 18px; align-items: center;
+    border-radius: 26px; border: 1px solid var(--line-2);
+    background: radial-gradient(90% 120% at 100% 0%, rgba(255, 86, 34, .16), transparent 55%), linear-gradient(180deg, #16191d, #0e1013);
+  }
+  @media (min-width: 600px) { .code-card { grid-template-columns: minmax(0, 1fr) auto; } }
+  .code-label { font: 600 11.5px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .code {
+    margin-top: 10px; font: 700 clamp(40px, 12vw, 60px)/1 var(--mono); letter-spacing: .12em;
+    -webkit-user-select: all; user-select: all; overflow-wrap: anywhere;
+  }
+  .copy { min-width: 180px; }
+  .copy svg { width: 18px; height: 18px; flex: none; }
+  .copy .i-done { display: none; }
+  .copy.done, .copy.done:hover { background: var(--good); color: #0b0c0e; }
+  .copy.done .i-copy { display: none; }
+  .copy.done .i-done { display: inline; }
+  .copy-note { grid-column: 1 / -1; font-size: 14.5px; color: var(--fault); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .actions .btn img { width: 22px; height: 22px; border-radius: 6px; }
+  .fine { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .fine.hint { color: var(--text-2); }
+  .miss-actions { margin-top: 26px; }
+  @media (max-width: 420px) { .actions .btn, .copy { width: 100%; } }
+</style>
+<script>
+  // Before the page draws: the friend code from ?i= (also ?c=, ?code=, or
+  // the #fragment: #ABC234, #i=ABC234), checked against the app's code
+  // alphabet (functions/src/friendsRules.ts: 6 of A-Z and 2-9 without I, L
+  // and O); the language (Vietnamese when the browser's is, else English;
+  // ?lang=vi or ?lang=en to check one); and Safari's app banner, whose Open
+  // button then brings the code into MUSQ too.
+  (function () {
+    var d = document.documentElement, raw = null, code = null, forced = null;
+    try {
+      var q = new URLSearchParams(location.search);
+      raw = q.get('i') || q.get('c') || q.get('code');
+      forced = q.get('lang');
+      if (!raw && location.hash.length > 1) {
+        var h = location.hash.slice(1), hq = new URLSearchParams(h);
+        raw = hq.get('i') || hq.get('c') || hq.get('code') || (h.indexOf('=') < 0 ? decodeURIComponent(h) : null);
+      }
+    } catch (e) { /* a malformed fragment: no code */ }
+    var lang = forced === 'vi' || forced === 'en' ? forced
+      : (String(navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en');
+    if (raw) {
+      var clean = String(raw).toUpperCase().replace(/[\s-]/g, '');
+      if (/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(clean)) code = clean;
+    }
+    d.lang = lang;
+    d.setAttribute('data-state', code ? 'invite' : (raw ? 'invalid' : 'missing'));
+    if (code) {
+      d.setAttribute('data-code', code);
+      var banner = document.querySelector('meta[name="apple-itunes-app"]');
+      if (banner) banner.setAttribute('content', 'app-id=6816021196, app-argument=musq://friends/add?code=' + code);
+    }
+  })();
+</script>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/" aria-label="MUSQ exercise guide home"><img src="/exercises/assets/icon-64.png" alt="" width="30" height="30"><span class="wordmark" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Main"><a class="hide-sm" href="/" data-i18n="navGuides">3D guides</a><a class="hide-xs" href="/exercises/library/" data-i18n="navAll">All exercises</a><span class="social head-social"><a class="s-youtube" href="https://www.youtube.com/@musq-3dgymapp" target="_blank" rel="noopener me" aria-label="MUSQ on YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a><a class="s-tiktok" href="https://www.tiktok.com/@musclexs" target="_blank" rel="noopener me" aria-label="MUSQ on TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4c0 1.6-1.3 2.8-2.8 2.8a2.8 2.8 0 0 1-.8-5.5V9.2a6.3 6.3 0 1 0 7 6.2V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg></a><a class="s-instagram" href="https://www.instagram.com/musq3dgymapp/" target="_blank" rel="noopener me" aria-label="MUSQ on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 8c-.1-1.6-.4-3-1.6-4.2C19.1 2.6 17.6 2.2 16 2.1 14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6C2.6 4.9 2.2 6.4 2.1 8 2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4 0-8zm-2.1 9.7a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.3 4.5c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><a class="s-facebook" href="https://www.facebook.com/share/1JfEB2CoaX/" target="_blank" rel="noopener me" aria-label="MUSQ on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a></span><a class="btn small" href="https://apps.apple.com/app/musq/id6816021196" data-i18n="getApp">Get the app</a></nav>
+</div></header>
+<main class="wrap inv">
+
+  <!-- A valid code: show it, copy it, open MUSQ with it or get MUSQ. -->
+  <section id="invite" aria-labelledby="inv-title">
+    <p class="eyebrow"><span class="dot">●</span> <span data-i18n="eyebrow">MUSQ Friends</span></p>
+    <h1 id="inv-title" data-i18n="title">Train together on MUSQ</h1>
+    <p class="lead" data-i18n="lead">A friend sent you their MUSQ code. Add each other to see your workouts, cheer each other on and keep a streak going.</p>
+
+    <div class="code-card">
+      <div>
+        <p class="code-label" data-i18n="codeLabel">Friend code</p>
+        <p class="code" id="code" aria-hidden="true">······</p>
+        <p class="visually-hidden" id="code-spoken"></p>
+      </div>
+      <button class="btn copy" id="copy" type="button">
+        <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
+        <svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg>
+        <span id="copy-label" data-i18n="copy">Copy code</span>
+      </button>
+      <p class="copy-note" id="copy-note" hidden></p>
+      <p class="visually-hidden" id="copy-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="https://apps.apple.com/app/musq/id6816021196" data-i18n="store">Download on the App Store</a>
+      <a class="btn ghost" id="open" href="musq://friends/add" hidden><img src="/exercises/assets/icon-64.png" alt="" width="22" height="22"><span data-i18n="open">Open in MUSQ</span></a>
+    </div>
+    <p class="fine" data-i18n="free">MUSQ is free on iPhone.</p>
+    <p class="fine hint" id="open-hint" hidden data-i18n="notOpened">MUSQ didn't open? Get it from the App Store first, then come back here and tap Open in MUSQ.</p>
+
+    <h2 data-i18n="howTitle">How to add them</h2>
+    <ol class="steps">
+      <li data-i18n="step1">Open MUSQ and go to the Friends tab. The first time, sign in with Apple.</li>
+      <li data-i18n="step2">Tap Add friend, the person with a plus at the top.</li>
+      <li data-i18n="step3">Paste the code and tap Add.</li>
+    </ol>
+  </section>
+
+  <!-- No code, or one that can't be a friend code. -->
+  <section id="missing" aria-labelledby="miss-title">
+    <p class="eyebrow"><span class="dot">●</span> <span data-i18n="eyebrow">MUSQ Friends</span></p>
+    <h1 id="miss-title"><span class="nojs">Add a friend on MUSQ</span><span class="miss" data-i18n="missTitle">This invite link has no code</span><span class="bad" data-i18n="badTitle">This code doesn't look right</span></h1>
+    <p class="lead" data-i18n="missLead">Ask your friend to send their invite again, or to tell you their 6-character code. Then add them in MUSQ: Friends › Add friend.</p>
+    <div class="actions miss-actions">
+      <a class="btn" href="https://apps.apple.com/app/musq/id6816021196" data-i18n="store">Download on the App Store</a>
+    </div>
+    <p class="fine" data-i18n="free">MUSQ is free on iPhone.</p>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-top"><span class="wordmark" aria-hidden="true"></span><div class="social" aria-label="Follow MUSQ"><span data-i18n="follow">Follow MUSQ</span><a class="s-youtube" href="https://www.youtube.com/@musq-3dgymapp" target="_blank" rel="noopener me" aria-label="MUSQ on YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a><a class="s-tiktok" href="https://www.tiktok.com/@musclexs" target="_blank" rel="noopener me" aria-label="MUSQ on TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4c0 1.6-1.3 2.8-2.8 2.8a2.8 2.8 0 0 1-.8-5.5V9.2a6.3 6.3 0 1 0 7 6.2V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg></a><a class="s-instagram" href="https://www.instagram.com/musq3dgymapp/" target="_blank" rel="noopener me" aria-label="MUSQ on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 8c-.1-1.6-.4-3-1.6-4.2C19.1 2.6 17.6 2.2 16 2.1 14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6C2.6 4.9 2.2 6.4 2.1 8 2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4 0-8zm-2.1 9.7a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.3 4.5c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><a class="s-facebook" href="https://www.facebook.com/share/1JfEB2CoaX/" target="_blank" rel="noopener me" aria-label="MUSQ on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a></div></div>
+  <nav aria-label="Footer"><a href="/" data-i18n="footGuide">3D exercise guide</a><a href="/exercises/library/" data-i18n="navAll">All exercises</a><a href="/support/" data-i18n="support">Support</a><a href="/privacy.html" data-i18n="privacy">Privacy</a><a href="/terms.html" data-i18n="terms">Terms</a></nav>
+  <p>© 2026 MUSQ</p>
+</div></footer>
+<script>
+  // Words in the reader's language, then the code's actions. The code only
+  // ever goes in as text (textContent, a checked musq:// link), never as
+  // markup.
+  (function () {
+    var d = document.documentElement;
+    var vi = d.lang === 'vi';
+    var T = vi ? {
+      pageTitle: 'Kết bạn với tôi trên MUSQ',
+      docTitle: 'Mã kết bạn {code} · MUSQ',
+      navGuides: 'Hướng dẫn 3D',
+      navAll: 'Tất cả bài tập',
+      getApp: 'Tải ứng dụng',
+      eyebrow: 'MUSQ · Bạn bè',
+      title: 'Cùng nhau tập trên MUSQ',
+      lead: 'Một người bạn đã gửi cho bạn mã MUSQ của họ. Kết bạn để xem buổi tập của nhau, cổ vũ nhau và cùng nhau giữ chuỗi ngày.',
+      codeLabel: 'Mã kết bạn',
+      copy: 'Sao chép mã',
+      copied: 'Đã sao chép!',
+      copyFail: 'Không sao chép được. Chạm và giữ mã để sao chép.',
+      store: 'Tải về trên App Store',
+      open: 'Mở trong MUSQ',
+      free: 'MUSQ miễn phí trên iPhone.',
+      notOpened: 'MUSQ chưa mở? Hãy tải MUSQ trên App Store trước, rồi quay lại đây và chạm Mở trong MUSQ.',
+      howTitle: 'Cách kết bạn',
+      step1: 'Mở MUSQ và vào tab Bạn bè. Lần đầu, đăng nhập bằng Apple.',
+      step2: 'Chạm Thêm bạn, hình người có dấu cộng ở trên cùng.',
+      step3: 'Dán mã và chạm Thêm.',
+      missTitle: 'Liên kết mời này không có mã',
+      badTitle: 'Mã này có vẻ không đúng',
+      missLead: 'Nhờ người bạn đó gửi lại lời mời, hoặc hỏi mã 6 ký tự của họ. Sau đó thêm họ trong MUSQ: Bạn bè › Thêm bạn.',
+      follow: 'Theo dõi MUSQ',
+      footGuide: 'Hướng dẫn tập 3D',
+      support: 'Hỗ trợ',
+      privacy: 'Quyền riêng tư',
+      terms: 'Điều khoản'
+    } : {
+      docTitle: 'Friend code {code} · MUSQ',
+      copy: 'Copy code',
+      copied: 'Copied!',
+      copyFail: "Couldn't copy it. Press and hold the code to copy it."
+    };
+
+    if (vi) {
+      document.title = T.pageTitle;
+      var nodes = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < nodes.length; i++) {
+        var s = T[nodes[i].getAttribute('data-i18n')];
+        if (s) nodes[i].textContent = s;
+      }
+    }
+
+    var code = d.getAttribute('data-code');
+    if (!code || !/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(code)) return;
+    document.title = T.docTitle.replace('{code}', code);
+
+    var codeEl = document.getElementById('code');
+    codeEl.textContent = code;
+    // Read out one character at a time ("A B C 2 3 4"), not as a word.
+    document.getElementById('code-spoken').textContent = code.split('').join(' ');
+
+    // ---- Copy code: the code alone; "Copied!" for 2 s ----
+    var copyBtn = document.getElementById('copy');
+    var copyLabel = document.getElementById('copy-label');
+    var copyNote = document.getElementById('copy-note');
+    var copyStatus = document.getElementById('copy-status');
+    var timer = null;
+
+    function copied() {
+      copyBtn.classList.add('done');
+      copyLabel.textContent = T.copied;
+      copyStatus.textContent = T.copied;
+      if (!copyNote.hidden) {
+        copyNote.hidden = true;
+        try { window.getSelection().removeAllRanges(); } catch (e) { /* nothing selected */ }
+      }
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        copyBtn.classList.remove('done');
+        copyLabel.textContent = T.copy;
+        copyStatus.textContent = '';
+      }, 2000);
+    }
+
+    // Couldn't write the clipboard (an app's browser may not allow it):
+    // the code is selected, so a press-and-hold offers Copy.
+    function notCopied() {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(codeEl);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) { /* nothing to select with */ }
+      copyNote.textContent = T.copyFail;
+      copyNote.hidden = false;
+    }
+
+    // Older browsers and some in-app browsers: copy from a hidden field.
+    function copyWithField() {
+      var field = document.createElement('textarea');
+      field.value = code;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+      document.body.appendChild(field);
+      field.focus();
+      field.select();
+      try { field.setSelectionRange(0, code.length); } catch (e) { /* not a text field here */ }
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(field);
+      copyBtn.focus();
+      return ok;
+    }
+
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(copied, function () {
+          if (copyWithField()) copied(); else notCopied();
+        });
+      } else if (copyWithField()) {
+        copied();
+      } else {
+        notCopied();
+      }
+    });
+
+    // ---- Open in MUSQ: iPhone and iPad only (MUSQ is an iOS app) ----
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (ios) {
+      var open = document.getElementById('open');
+      var hint = document.getElementById('open-hint');
+      open.setAttribute('href', 'musq://friends/add?code=' + code);
+      open.hidden = false;
+      // Still here a moment later: MUSQ probably isn't installed yet.
+      open.addEventListener('click', function () {
+        setTimeout(function () { if (!document.hidden) hint.hidden = false; }, 1800);
+      });
+    }
+  })();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "762767673e1244c3a251162c6a4b8764"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

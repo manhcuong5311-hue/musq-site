@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUSQ</title>
+<meta name="robots" content="noindex">
+<script>
+  // First thing, ahead of the stylesheet, so an invite link moves on at
+  // once. Its code is only carried over as a URL-encoded query value; the
+  // invite page checks it and shows it as text.
+  (function () {
+    var d = document.documentElement;
+    var m = location.pathname.match(/^\/f\/([^\/]+)\/?$/i);
+    if (m) {
+      var segment = m[1];
+      try { segment = decodeURIComponent(segment); } catch (e) { /* keep it as it came */ }
+      d.className += ' fwd';
+      location.replace('/f/?i=' + encodeURIComponent(segment));
+    }
+    d.lang = String(navigator.language || '').toLowerCase().indexOf('vi') === 0 ? 'vi' : 'en';
+  })();
+</script>
+<meta name="theme-color" content="#08090a">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:site_name" content="MUSQ">
+<meta property="og:title" content="MUSQ">
+<meta property="og:description" content="Free 3D form guides for key gym exercises. From MUSQ, free on iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://musq.app/exercises/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6816021196">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/exercises/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/exercises/assets/icon-180.png">
+<link rel="stylesheet" href="/exercises/assets/style.css?v=4">
+<style>
+  /* GitHub Pages serves this page for any path that has no page.
+     2026-12-05: the first Friends invite links (https://musq.app/f/CODE,
+     shared by MUSQ up to 1.5) go on to the invite page, /f/?i=CODE, at
+     once; every other path gets a short "not found" in the site's look. */
+  .nf { max-width: 720px; padding-top: 56px; }
+  .nf h1 { margin: 14px 0; }
+  .nf .lead { max-width: 52ch; }
+  .nf .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .nf .fine { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+  .nf .fine a { color: var(--text-2); }
+  .fwd-only { display: none; }
+  html.fwd .fwd-only { display: block; }
+  html.fwd .nf-only { display: none; }
+  @media (max-width: 420px) { .nf .actions .btn { width: 100%; } }
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/" aria-label="MUSQ exercise guide home"><img src="/exercises/assets/icon-64.png" alt="" width="30" height="30"><span class="wordmark" aria-hidden="true"></span></a>
+  <nav class="site-nav" aria-label="Main"><a class="hide-sm" href="/" data-i18n="navGuides">3D guides</a><a class="hide-xs" href="/exercises/library/" data-i18n="navAll">All exercises</a><span class="social head-social"><a class="s-youtube" href="https://www.youtube.com/@musq-3dgymapp" target="_blank" rel="noopener me" aria-label="MUSQ on YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a><a class="s-tiktok" href="https://www.tiktok.com/@musclexs" target="_blank" rel="noopener me" aria-label="MUSQ on TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4c0 1.6-1.3 2.8-2.8 2.8a2.8 2.8 0 0 1-.8-5.5V9.2a6.3 6.3 0 1 0 7 6.2V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg></a><a class="s-instagram" href="https://www.instagram.com/musq3dgymapp/" target="_blank" rel="noopener me" aria-label="MUSQ on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 8c-.1-1.6-.4-3-1.6-4.2C19.1 2.6 17.6 2.2 16 2.1 14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6C2.6 4.9 2.2 6.4 2.1 8 2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4 0-8zm-2.1 9.7a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.3 4.5c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><a class="s-facebook" href="https://www.facebook.com/share/1JfEB2CoaX/" target="_blank" rel="noopener me" aria-label="MUSQ on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a></span><a class="btn small" href="https://apps.apple.com/app/musq/id6816021196" data-i18n="getApp">Get the app</a></nav>
+</div></header>
+<main class="wrap nf">
+
+  <!-- An invite link on its way to /f/?i=CODE (only for a moment). -->
+  <section class="fwd-only" aria-labelledby="fwd-title">
+    <p class="eyebrow"><span class="dot">●</span> <span data-i18n="fwdEyebrow">MUSQ Friends</span></p>
+    <h1 id="fwd-title" data-i18n="fwdTitle">Opening the invite…</h1>
+    <p class="lead"><a id="fwd-link" href="/f/" data-i18n="fwdLink">Open the invite</a></p>
+  </section>
+
+  <!-- Any other path. -->
+  <section class="nf-only" aria-labelledby="nf-title">
+    <p class="eyebrow"><span class="dot">●</span> 404</p>
+    <h1 id="nf-title" data-i18n="nfTitle">Page not found</h1>
+    <p class="lead" data-i18n="nfLead">This page doesn't exist, or it has moved. Try the free 3D exercise guides, or get MUSQ on the App Store.</p>
+    <div class="actions">
+      <a class="btn" href="/" data-i18n="browse">Browse the 3D guides</a>
+      <a class="btn ghost" href="https://apps.apple.com/app/musq/id6816021196" data-i18n="store">Download on the App Store</a>
+    </div>
+    <p class="fine"><span data-i18n="help">Need help?</span> <a href="/support/" data-i18n="helpLink">Visit Support</a></p>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <div class="foot-top"><span class="wordmark" aria-hidden="true"></span><div class="social" aria-label="Follow MUSQ"><span data-i18n="follow">Follow MUSQ</span><a class="s-youtube" href="https://www.youtube.com/@musq-3dgymapp" target="_blank" rel="noopener me" aria-label="MUSQ on YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a><a class="s-tiktok" href="https://www.tiktok.com/@musclexs" target="_blank" rel="noopener me" aria-label="MUSQ on TikTok" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.4v13.4c0 1.6-1.3 2.8-2.8 2.8a2.8 2.8 0 0 1-.8-5.5V9.2a6.3 6.3 0 1 0 7 6.2V8.6a8 8 0 0 0 4.4 1.4V6.6a4.5 4.5 0 0 1-4.4-4.6z"/></svg></a><a class="s-instagram" href="https://www.instagram.com/musq3dgymapp/" target="_blank" rel="noopener me" aria-label="MUSQ on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 8c-.1-1.6-.4-3-1.6-4.2C19.1 2.6 17.6 2.2 16 2.1 14.4 2 9.6 2 8 2.1c-1.6.1-3 .4-4.2 1.6C2.6 4.9 2.2 6.4 2.1 8 2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.6 4.2 1.6 1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.6-2.6 1.6-4.2.1-1.6.1-6.4 0-8zm-2.1 9.7a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.3 3.3 0 0 1 6.3 4.5c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a><a class="s-facebook" href="https://www.facebook.com/share/1JfEB2CoaX/" target="_blank" rel="noopener me" aria-label="MUSQ on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a></div></div>
+  <nav aria-label="Footer"><a href="/" data-i18n="footGuide">3D exercise guide</a><a href="/exercises/library/" data-i18n="navAll">All exercises</a><a href="/support/" data-i18n="support">Support</a><a href="/privacy.html" data-i18n="privacy">Privacy</a><a href="/terms.html" data-i18n="terms">Terms</a></nav>
+  <p>© 2026 MUSQ</p>
+</div></footer>
+<script>
+  // The reader's language (words only, as text), and the invite link's
+  // address for the moment before the browser moves on.
+  (function () {
+    var d = document.documentElement;
+    var fwd = /(^|\s)fwd(\s|$)/.test(d.className);
+    var vi = d.lang === 'vi';
+    if (vi) {
+      var T = {
+        navGuides: 'Hướng dẫn 3D',
+        navAll: 'Tất cả bài tập',
+        getApp: 'Tải ứng dụng',
+        fwdEyebrow: 'MUSQ · Bạn bè',
+        fwdTitle: 'Đang mở lời mời…',
+        fwdLink: 'Mở lời mời',
+        nfTitle: 'Không tìm thấy trang',
+        nfLead: 'Trang này không tồn tại hoặc đã được chuyển đi. Hãy xem các hướng dẫn tập 3D miễn phí, hoặc tải MUSQ trên App Store.',
+        browse: 'Xem hướng dẫn 3D',
+        store: 'Tải về trên App Store',
+        help: 'Cần trợ giúp?',
+        helpLink: 'Xem trang Hỗ trợ',
+        follow: 'Theo dõi MUSQ',
+        footGuide: 'Hướng dẫn tập 3D',
+        support: 'Hỗ trợ',
+        privacy: 'Quyền riêng tư',
+        terms: 'Điều khoản'
+      };
+      var nodes = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < nodes.length; i++) {
+        var s = T[nodes[i].getAttribute('data-i18n')];
+        if (s) nodes[i].textContent = s;
+      }
+    }
+    if (fwd) {
+      var m = location.pathname.match(/^\/f\/([^\/]+)\/?$/i);
+      if (m) {
+        var segment = m[1];
+        try { segment = decodeURIComponent(segment); } catch (e) { /* keep it as it came */ }
+        document.getElementById('fwd-link').setAttribute('href', '/f/?i=' + encodeURIComponent(segment));
+      }
+      document.title = vi ? 'Lời mời kết bạn · MUSQ' : 'Friend invite · MUSQ';
+    } else {
+      document.title = vi ? 'Không tìm thấy trang · MUSQ' : 'Page not found · MUSQ';
+    }
+  })();
+</script>
+</body>
+</html>
