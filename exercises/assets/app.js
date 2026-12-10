@@ -94,7 +94,7 @@
     box.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
       const act = b.dataset.act;
       if (act === 'play') {
-        const words = { vi: ['Tạm dừng', 'Phát'], es: ['Pausa', 'Reproducir'], pt: ['Pausar', 'Reproduzir'], ja: ['一時停止', '再生'] }[document.documentElement.lang] || ['Pause', 'Play'];
+        const words = { vi: ['Tạm dừng', 'Phát'], es: ['Pausa', 'Reproducir'], pt: ['Pausar', 'Reproduzir'], ja: ['一時停止', '再生'], ko: ['일시정지', '재생'] }[document.documentElement.lang] || ['Pause', 'Play'];
         if (mv.paused) { mv.play(); b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = words[0]; }
         else { mv.pause(); b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = words[1]; }
       } else if (act === 'slow') {
