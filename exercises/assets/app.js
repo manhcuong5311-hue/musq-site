@@ -94,8 +94,9 @@
     box.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
       const act = b.dataset.act;
       if (act === 'play') {
-        if (mv.paused) { mv.play(); b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = 'Pause'; }
-        else { mv.pause(); b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = 'Play'; }
+        const vi = document.documentElement.lang === 'vi';
+        if (mv.paused) { mv.play(); b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = vi ? 'Tạm dừng' : 'Pause'; }
+        else { mv.pause(); b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = vi ? 'Phát' : 'Play'; }
       } else if (act === 'slow') {
         const slow = mv.timeScale !== 0.5;
         mv.timeScale = slow ? 0.5 : 1;
