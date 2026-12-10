@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://musq.app/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/exercises/library/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://musq.app/support/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://musq.app/privacy.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://musq.app/terms.html</loc><lastmod>2026-12-05</lastmod></url>
-  <url><loc>https://musq.app/exercises/library/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://musq.app/exercises/barbell-bench-press/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://musq.app/exercises/incline-dumbbell-press/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://musq.app/exercises/dumbbell-bench-press/</loc><lastmod>2026-12-10</lastmod></url>
@@ -35,4 +35,36 @@
   <url><loc>https://musq.app/exercises/overhead-triceps-extension/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://musq.app/exercises/plank/</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://musq.app/exercises/hanging-leg-raise/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/library/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/barbell-bench-press/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/incline-dumbbell-press/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/dumbbell-bench-press/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/push-up/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/cable-fly/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/back-squat/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/deadlift/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/romanian-deadlift/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/leg-press/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/barbell-hip-thrust/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/bulgarian-split-squat/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/goblet-squat/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/walking-lunge/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/leg-extension/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/lying-leg-curl/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/pull-up/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/lat-pulldown/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/barbell-bent-over-row/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/dumbbell-row/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/seated-cable-row/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/overhead-press/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/lateral-raise/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/face-pull/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/dumbbell-curl/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/hammer-curl/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/rope-pushdown/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/skull-crusher/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/overhead-triceps-extension/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/plank/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://musq.app/vi/exercises/hanging-leg-raise/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

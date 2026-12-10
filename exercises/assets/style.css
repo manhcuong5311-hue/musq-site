@@ -382,3 +382,7 @@ html:not(.gpu) .viewer .loading { display: none; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* EN / VI switch in the header. */
+.site-nav a.lang { font: 600 12px/1 var(--mono); letter-spacing: .06em; padding: 7px 9px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--text-2); }
+.site-nav a.lang:hover { color: var(--text); border-color: var(--text-2); }
