@@ -397,7 +397,8 @@ html:not(.gpu) .viewer .loading { display: none; }
 /* Japanese has no spaces: let long runs wrap and keep kinsoku rules. */
 html:lang(ja) body { line-break: strict; }
 html:lang(ko) body { word-break: keep-all; }
-html:lang(ja) main :is(p, li, h1, h2, h3, dd, summary, figcaption) { overflow-wrap: anywhere; }
+html:is(:lang(ja), :lang(zh)) main :is(p, li, h1, h2, h3, dd, summary, figcaption) { overflow-wrap: anywhere; }
+html:lang(zh) body { line-break: strict; }
 .viewer .ctl, .site-nav details.lang summary { white-space: nowrap; }
 /* Longer words for "Worked" don't fit beside the controls on phones; the note under the viewer says it. */
 @media (max-width: 480px) { html:not([lang="en"]) .viewer .ctl.legend { display: none; } }
