@@ -1,4 +1,4 @@
-// MUSQ exercise guide: waitlist, 3D viewer controls, the app video.
+// MUSQ exercise guide: waitlist, 3D viewer controls, the phones, the x-ray films and the stretches.
 (() => {
   const root = document.documentElement;
   const ENDPOINT = root.dataset.waitlist;
@@ -8,6 +8,8 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
   const owner = store.get('musq_owner') === '1';
+  // Nothing starts to move by itself for people who asked for less motion or less data.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
 
   // ---- waitlist count: the public sees only the number ----
   function showCount(n) {
@@ -107,19 +109,173 @@
         mv.fieldOfView = 'auto';
       } else if (act === '3d' && self.musq3d) {
         self.musq3d();  // no graphics chip found: load the viewer only on request
+      } else if (act === 'tips') {
+        b.setAttribute('aria-pressed', String(!box.classList.toggle('no-tips')));
       }
     }));
   });
 
-  // ---- the app video plays only while on screen ----
-  const vids = document.querySelectorAll('video[data-inview]');
-  if (vids.length && 'IntersectionObserver' in window) {
+  // ---- the phone in the hero: the app's labels, each with a line to its joint ----
+  document.querySelectorAll('.stage').forEach((stage) => {
+    const mv = stage.querySelector('model-viewer');
+    const svg = stage.querySelector('.leaders');
+    const tips = [...stage.querySelectorAll('.tip')].map((el) => {
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      svg.append(line);
+      return { el, line, x: +el.dataset.x, y: +el.dataset.y, before: el.classList.contains('leading') };
+    });
+    if (!mv || !tips.length) return;
+    // As in the app: the label's edge sits on its point, moved just far enough to stay inside the stage.
+    const place = () => {
+      const W = stage.clientWidth, H = stage.clientHeight, m = W * 0.021;
+      tips.forEach((t) => {
+        const w = t.el.offsetWidth, h = t.el.offsetHeight;
+        const x = t.before ? Math.min(Math.max(t.x * W, m + w), W - m) : Math.max(m, Math.min(t.x * W, W - m - w));
+        const y = Math.min(Math.max(t.y * H, m + h / 2), H - m - h / 2);
+        t.el.style.transform = `translate(${t.before ? x - w : x}px, ${y - h / 2}px)`;
+        t.line.setAttribute('x1', x);
+        t.line.setAttribute('y1', y);
+      });
+    };
+    let seen = false;
+    const draw = () => {
+      if (!seen) return;
+      tips.forEach((t) => {
+        const spot = mv.queryHotspot && mv.queryHotspot('hotspot-' + t.el.dataset.pin);
+        if (!spot || !spot.canvasPosition) return;
+        t.line.setAttribute('x2', spot.canvasPosition.x);
+        t.line.setAttribute('y2', spot.canvasPosition.y);
+      });
+      requestAnimationFrame(draw);
+    };
+    place();
+    if (document.fonts) document.fonts.ready.then(place);
+    addEventListener('resize', place);
+    mv.addEventListener('load', () => {
+      place();
+      // The app's lifter: charcoal skin, no plinth.
+      const paint = (name, ...rgba) => mv.model.materials.filter((m) => m.name === name).forEach((m) => {
+        if (!rgba[3]) { m.setAlphaMode('MASK'); m.setAlphaCutoff(0.5); }
+        m.pbrMetallicRoughness.setBaseColorFactor(rgba);
+      });
+      paint(mv.dataset.skin, 0.069, 0.076, 0.091, 1);
+      paint('MUSQ_Platform', 0, 0, 0, 0);
+      paint('MUSQ_Silver', 0, 0, 0, 0);
+      if (calm) setTimeout(() => mv.pause(), 300);  // the labels find their joints on the first frames
+      new IntersectionObserver((es) => { const was = seen; seen = es[0].isIntersecting; if (seen && !was) draw(); }).observe(stage);
+    }, { once: true });
+  });
+
+  // ---- films without controls play only while on screen: a phone's stage, the stretches ----
+  const start = (v) => { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); };
+  const watch = (els, video, options) => {
+    if (!els.length || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-      const v = en.target;
-      if (en.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); }
-      else v.pause();
-    }), { threshold: 0.35 });
-    vids.forEach((v) => io.observe(v));
+      const v = video(en.target);
+      if (en.isIntersecting && !calm && !v.dataset.held) start(v); else v.pause();
+    }), options);
+    els.forEach((el) => io.observe(el));
+  };
+  const inview = [...document.querySelectorAll('video[data-inview]')];
+  inview.forEach((v) => v.addEventListener('playing', () => v.classList.add('on')));
+  watch(inview, (v) => v, { threshold: 0.35 });
+  const loops = [...document.querySelectorAll('[data-loop]')];
+  loops.forEach((box) => {
+    const v = box.querySelector('video');
+    v.addEventListener('playing', () => box.classList.add('on'));
+    box.addEventListener('click', () => {
+      if (v.paused) { delete v.dataset.held; start(v); } else { v.dataset.held = '1'; v.pause(); }
+    });
+  });
+  watch(loops, (box) => box.querySelector('video'), { rootMargin: '-10% 0px -10% 0px', threshold: 0.4 });
+
+  // ---- the x-ray lessons: one film at a time, its lines follow it and jump to their moment ----
+  const films = [...document.querySelectorAll('[data-film]')].map((box) => {
+    const v = box.querySelector('video');
+    const btn = box.querySelector('.film-btn');
+    const verdict = box.querySelector('[data-verdict]');
+    const bars = [...box.querySelectorAll('.segs b')];
+    const rows = [...document.querySelectorAll(`[data-lines="${box.dataset.film}"] [data-at]`)]
+      .map((el) => ({ el, li: el.closest('li'), at: +el.dataset.at, to: +el.dataset.to }));
+    const caption = document.querySelector(`[data-now="${box.dataset.film}"]`);
+    const film = { box, v, held: false, now: -1 };
+    const show = () => {
+      const t = v.currentTime;
+      let now = rows.findIndex((r) => t < r.to);
+      if (now < 0) now = rows.length - 1;
+      bars.forEach((b, i) => { b.style.transform = `scaleX(${Math.min(1, Math.max(0, (t - rows[i].at) / (rows[i].to - rows[i].at)))})`; });
+      if (now === film.now) return;
+      film.now = now;
+      rows.forEach((r, i) => r.li.classList.toggle('now', i === now));
+      const label = rows[now].li.querySelector('b'), words = rows[now].li.querySelector('span');
+      if (caption) {
+        caption.querySelector('strong').textContent = label.textContent;
+        caption.querySelector('span').textContent = words.textContent;
+      } else {
+        verdict.hidden = false;
+        verdict.textContent = label.textContent;
+        verdict.className = 'verdict ' + rows[now].li.classList[0];
+      }
+    };
+    const tick = () => { if (v.paused) return; show(); requestAnimationFrame(tick); };
+    film.play = () => { films.forEach((f) => { if (f !== film) f.v.pause(); }); start(v); };
+    v.addEventListener('playing', () => { box.classList.add('on', 'playing'); btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(btn.dataset.play, btn.dataset.pause)); tick(); });
+    v.addEventListener('pause', () => { box.classList.remove('playing'); btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(btn.dataset.pause, btn.dataset.play)); });
+    v.addEventListener('seeked', show);
+    v.addEventListener('timeupdate', () => { if (!v.paused) show(); });
+    btn.addEventListener('click', () => { if (v.paused) { film.held = false; film.play(); } else { film.held = true; v.pause(); } });
+    v.addEventListener('click', () => btn.click());
+    film.from = (t) => {
+      const go = () => { v.currentTime = t + 0.04; film.play(); };
+      film.held = false;
+      if (v.readyState >= 1) go();
+      else { v.addEventListener('loadedmetadata', go, { once: true }); v.preload = 'auto'; v.load(); }
+    };
+    rows.forEach((r) => r.el.addEventListener('click', () => film.from(r.at)));
+    return film;
+  });
+  // Search results link to a moment of a lesson (?t=12).
+  const moment = parseFloat(new URLSearchParams(location.search).get('t'));
+  if (films.length && moment > 0) films[0].from(moment);
+  if (films.length && 'IntersectionObserver' in window) {
+    const wait = new Map();
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      const film = films.find((f) => f.box === en.target);
+      clearTimeout(wait.get(film));
+      if (en.isIntersecting) wait.set(film, setTimeout(() => { if (!calm && !film.held && film.v.paused) film.play(); }, 350));
+      else film.v.pause();
+    }), { threshold: 0.6 });
+    films.forEach((f) => io.observe(f.box));
+  }
+
+  // ---- picture walls: a stretch moves while the pointer is on it ----
+  if (!calm && matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.wall a').forEach((a) => {
+      const img = a.querySelector('img');
+      let v;
+      a.addEventListener('pointerenter', () => {
+        if (!v) {
+          v = document.createElement('video');
+          v.src = img.src.replace('.webp', '.mp4');
+          v.muted = v.loop = v.playsInline = true;
+          v.setAttribute('aria-hidden', 'true');
+          v.addEventListener('playing', () => a.classList.add('on'));
+          img.after(v);
+        }
+        v.play().catch(() => {});
+      });
+      a.addEventListener('pointerleave', () => { if (v) { v.pause(); a.classList.remove('on'); } });
+    });
+  }
+
+  // ---- the phones rise as their card comes into view ----
+  if (!calm && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { threshold: 0.18 });
+    document.querySelectorAll('.app-card').forEach((c) => {
+      if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('will-rise'); io.observe(c); }
+    });
   }
 
   // ---- library: search, equipment filter ----
