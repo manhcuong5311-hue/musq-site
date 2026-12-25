@@ -133,6 +133,8 @@ p { margin: 0; }
 }
 .viewer .chip { top: 14px; left: 14px; pointer-events: none; }
 .viewer .mark { position: absolute; top: 16px; right: 16px; z-index: 2; width: 64px; opacity: .78; pointer-events: none; }
+/* Keeps the label off the logo; at 360 px and wider a label of 25 characters fits as it is. */
+@media (max-width: 359px) { .viewer .chip { padding: 0 10px; font-size: 10px; letter-spacing: 0; } }
 .viewer .ctls { position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 2; display: flex; gap: 8px; align-items: center; }
 .viewer .ctl { position: static; cursor: pointer; }
 .viewer .ctl:hover { background: rgba(12, 13, 15, .8); }
@@ -171,6 +173,8 @@ html:not(.gpu) .viewer .loading { display: none; }
 .facts dt { font: 600 10.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
 .facts dd { margin: 0; font-weight: 600; font-size: 15px; }
 .facts .wide { grid-column: 1 / -1; }
+/* The narrowest phones: "Wiederholungen" and "Fortgeschritten" need the whole box. */
+@media (max-width: 350px) { .facts div { padding: 14px 10px; } .facts dt { letter-spacing: .06em; } .facts dd { font-size: 14px; } }
 .section { margin-top: 52px; }
 .section > h2 { margin-bottom: 18px; }
 .section > .sub { color: var(--muted); margin: -8px 0 18px; font-size: 15px; }
@@ -291,7 +295,7 @@ html:not(.gpu) .viewer .loading { display: none; }
 .stage .leaders { overflow: visible; }
 .stage .leaders line { stroke: rgba(245, 246, 247, .5); stroke-width: 1; }
 .stage .pin { display: block; width: calc(var(--w) * .021); height: calc(var(--w) * .021); border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18), 0 1px 4px rgba(0, 0, 0, .4); pointer-events: none; transition: opacity .3s ease; }
-.stage .tip { position: absolute; left: 0; top: 0; padding: calc(var(--w) * .021) calc(var(--w) * .027); border-radius: calc(var(--w) * .026); background: rgba(20, 22, 25, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); color: #f5f6f7; font: 500 calc(var(--w) * .0305) / 1.1 var(--sans); white-space: nowrap; }
+.stage .tip { position: absolute; left: 0; top: 0; padding: calc(var(--w) * .0195) calc(var(--w) * .027); border-radius: calc(var(--w) * .026); background: rgba(20, 22, 25, .8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); color: #f5f6f7; font: 500 calc(var(--w) * .0305) / 1.2 var(--sans); width: max-content; max-width: 53%; text-align: center; text-wrap: balance; }
 .stage .ui-legend { position: absolute; left: 2.2%; bottom: 1.4%; max-width: 95.6%; display: grid; gap: calc(var(--w) * .014); padding: calc(var(--w) * .018) calc(var(--w) * .022); border-radius: calc(var(--w) * .022); background: rgba(20, 22, 25, .74); font: 500 calc(var(--w) * .0215) / 1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(245, 246, 247, .5); pointer-events: none; }
 .stage .ui-legend b { font-weight: 500; color: rgba(245, 246, 247, .88); }
 .stage .ui-legend span::before { content: ""; display: inline-block; width: calc(var(--w) * .019); height: calc(var(--w) * .019); margin-right: calc(var(--w) * .016); border-radius: 50%; background: var(--act); vertical-align: -.05em; }
@@ -360,6 +364,7 @@ html:not(.gpu) .viewer .loading { display: none; }
 .group-head span { color: var(--muted); font-size: 14px; }
 .group-head .btn { flex: none; white-space: nowrap; }
 @media (max-width: 380px) { .zone .group-head { flex-wrap: wrap; } }
+@media (max-width: 400px) { .section > .group-head { flex-wrap: wrap; } .section > .group-head h2 { flex: 1 1 150px; } }
 
 .stats a, .stats div { display: grid; gap: 2px; align-content: start; max-width: 172px; color: inherit; text-decoration: none; }
 .stats a:hover span { color: var(--text); }
@@ -628,14 +633,16 @@ html:not(.gpu) .viewer .loading { display: none; }
 .site-nav details.lang summary { list-style: none; cursor: pointer; font: 600 12px/1 var(--mono); letter-spacing: .06em; padding: 7px 9px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--text-2); }
 .site-nav details.lang summary::-webkit-details-marker { display: none; }
 .site-nav details.lang summary:hover, .site-nav details.lang[open] summary { color: var(--text); border-color: var(--text-2); }
-.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 170px; padding: 6px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-2); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); display: grid; }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 170px; padding: 6px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line-2); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); display: grid; max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain; }
 .site-nav .lang-menu a { display: flex; gap: 10px; align-items: center; padding: 9px 10px; border-radius: 9px; color: var(--text-2); white-space: nowrap; }
 .site-nav .lang-menu a b { font: 600 11px/1 var(--mono); color: var(--muted); width: 20px; }
 .site-nav .lang-menu a:hover, .site-nav .lang-menu a[aria-current] { background: rgba(255, 255, 255, .06); color: var(--text); }
+/* On a phone the button stands near the left edge: open to the right, or the codes are cut off. */
+@media (max-width: 640px) { .lang-menu { right: auto; left: 0; } }
 
 /* Japanese has no spaces: let long runs wrap and keep kinsoku rules. */
 html:lang(ja) body { line-break: strict; }
-html:lang(ko) body { word-break: keep-all; }
+html:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
 html:is(:lang(ja), :lang(zh)) main :is(p, li, h1, h2, h3, dd, summary, figcaption) { overflow-wrap: anywhere; }
 html:lang(zh) body { line-break: strict; }
 /* The builder marks where a heading may break (phrases.py): never inside a word. */

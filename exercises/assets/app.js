@@ -96,7 +96,7 @@
     box.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
       const act = b.dataset.act;
       if (act === 'play') {
-        const words = { vi: ['Tạm dừng', 'Phát'], es: ['Pausa', 'Reproducir'], pt: ['Pausar', 'Reproduzir'], ja: ['一時停止', '再生'], ko: ['일시정지', '재생'], 'zh-Hant': ['暫停', '播放'] }[document.documentElement.lang] || ['Pause', 'Play'];
+        const words = { vi: ['Tạm dừng', 'Phát'], es: ['Pausa', 'Reproducir'], pt: ['Pausar', 'Reproduzir'], ja: ['一時停止', '再生'], ko: ['일시정지', '재생'], 'zh-Hant': ['暫停', '播放'], fr: ['Pause', 'Lire'], de: ['Pause', 'Abspielen'], it: ['Pausa', 'Riproduci'], id: ['Jeda', 'Putar'] }[document.documentElement.lang] || ['Pause', 'Play'];
         if (mv.paused) { mv.play(); b.setAttribute('aria-pressed', 'false'); b.querySelector('span').textContent = words[0]; }
         else { mv.pause(); b.setAttribute('aria-pressed', 'true'); b.querySelector('span').textContent = words[1]; }
       } else if (act === 'slow') {
@@ -125,13 +125,24 @@
       return { el, line, x: +el.dataset.x, y: +el.dataset.y, before: el.classList.contains('leading') };
     });
     if (!mv || !tips.length) return;
-    // As in the app: the label's edge sits on its point, moved just far enough to stay inside the stage.
+    // As in the app: the label's edge sits on its point, moved just far enough to stay inside the stage and off the legend.
+    const legend = stage.querySelector('.ui-legend');
+    // A label on two lines is as wide as its words, not as wide as it may be.
+    const fit = (el) => {
+      el.style.width = '';
+      const words = document.createRange();
+      words.selectNodeContents(el);
+      const w = words.getBoundingClientRect().width, pad = 2 * parseFloat(getComputedStyle(el).paddingLeft);
+      if (el.offsetWidth - pad - w > 2) el.style.width = Math.ceil(w + pad) + 'px';
+    };
     const place = () => {
       const W = stage.clientWidth, H = stage.clientHeight, m = W * 0.021;
       tips.forEach((t) => {
+        fit(t.el);
         const w = t.el.offsetWidth, h = t.el.offsetHeight;
         const x = t.before ? Math.min(Math.max(t.x * W, m + w), W - m) : Math.max(m, Math.min(t.x * W, W - m - w));
-        const y = Math.min(Math.max(t.y * H, m + h / 2), H - m - h / 2);
+        const low = legend && (t.before ? x - w : x) < legend.offsetLeft + legend.offsetWidth ? legend.offsetTop : H;
+        const y = Math.min(Math.max(t.y * H, m + h / 2), low - m / 2 - h / 2);
         t.el.style.transform = `translate(${t.before ? x - w : x}px, ${y - h / 2}px)`;
         t.line.setAttribute('x1', x);
         t.line.setAttribute('y1', y);
@@ -287,11 +298,42 @@
     const groups = [...document.querySelectorAll('.lib-group')];
     const empty = document.querySelector('.lib-empty');
     let equip = 'all';
+    // A row is found by its English name, its local name, its equipment, its level, its muscle and the words people
+    // use for the movement (search_words.py). A word typed without accents finds the accented one (ta don = tạ đòn,
+    // tạ đơn); typed with accents it means just that.
+    const bare = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+    const known = new Map();
+    const textOf = (r) => {
+      if (!known.has(r)) {
+        const t = [r.dataset.search, r.querySelector('.mt').textContent, r.closest('.lib-group').querySelector('h2').textContent]
+          .join(' ').toLowerCase().normalize('NFC');
+        const all = ` ${t} ${t.replace(/-/g, ' ')} ${t.replace(/-/g, '')} `;
+        known.set(r, { full: all, bare: bare(all) });
+      }
+      return known.get(r);
+    };
+    // One or two letters have to begin a word (Po is not in Supported). Words written together are looked up piece by
+    // piece: Kurzhantelrudern, 啞鈴划船, ダンベルカール. A piece begins a word too; a very short one is the whole word.
+    const has = (t, w) => {
+      const cjk = /[\u3040-\u9fff\uac00-\ud7af]/.test(w);
+      if (t.includes(cjk || w.length > 2 ? w : ` ${w}`)) return true;
+      const [start, whole] = cjk ? [2, 1] : [4, 3];
+      const fits = (p) => (p.length >= start && t.includes(` ${p}`)) || (p.length >= whole && t.includes(` ${p} `));
+      let from = 0;
+      while (from < w.length) {
+        let to = w.length;
+        while (to > from && !fits(w.slice(from, to))) to -= 1;
+        if (to === from) return false;
+        from = to;
+      }
+      return true;
+    };
     const apply = () => {
-      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const words = input.value.trim().toLowerCase().normalize('NFC').split(/\s+/).filter(Boolean)
+        .map((w) => [bare(w) === w ? 'bare' : 'full', w]);
       let shown = 0;
       rows.forEach((r) => {
-        const ok = words.every((w) => r.dataset.search.includes(w)) && (equip === 'all' || r.dataset.equip === equip);
+        const ok = words.every(([kind, w]) => has(textOf(r)[kind], w)) && (equip === 'all' || r.dataset.equip === equip);
         r.hidden = !ok;
         if (ok) shown += 1;
       });
