@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/exercises/assets/icon-180.png">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<link rel="stylesheet" href="/exercises/assets/style.css?v=12">
+<link rel="stylesheet" href="/exercises/assets/style.css?v=13">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/exercises/assets/meshopt_decoder.js' };</script>
 <script>(function () {
@@ -56,9 +56,9 @@
   if (gpu) self.musq3d();
 })();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hướng Dẫn Tập 3D", "item": "https://musq.app/vi/"}, {"@type": "ListItem", "position": 2, "name": "Bài tập tay", "item": "https://musq.app/vi/#arms"}, {"@type": "ListItem", "position": 3, "name": "Rope Pushdown", "item": "https://musq.app/vi/exercises/rope-pushdown/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cách tập Rope Pushdown", "inLanguage": "vi", "description": "Cách tập tay sau với dây thừng trên máy cáp (rope pushdown): vị trí khuỷu tay, tách dây và các lỗi khiến vai làm thay, minh họa 3D.", "image": ["https://musq.app/exercises/rope-pushdown/og.jpg"], "datePublished": "2026-10-22", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "MUSQ", "url": "https://musq.app/vi/"}, "publisher": {"@type": "Organization", "name": "MUSQ", "logo": {"@type": "ImageObject", "url": "https://musq.app/exercises/assets/icon-512.png"}}, "mainEntityOfPage": "https://musq.app/vi/exercises/rope-pushdown/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cách tập Rope Pushdown", "inLanguage": "vi", "description": "Cách tập tay sau với dây thừng trên máy cáp (rope pushdown): vị trí khuỷu tay, tách dây và các lỗi khiến vai làm thay, minh họa 3D.", "image": ["https://musq.app/exercises/rope-pushdown/og.jpg"], "datePublished": "2026-10-22", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "MUSQ", "url": "https://musq.app/vi/"}, "publisher": {"@type": "Organization", "name": "MUSQ", "logo": {"@type": "ImageObject", "url": "https://musq.app/exercises/assets/icon-512.png"}}, "mainEntityOfPage": "https://musq.app/vi/exercises/rope-pushdown/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Rope pushdown tập cơ gì?", "acceptedAnswer": {"@type": "Answer", "text": "Cả ba đầu của cơ tam đầu cánh tay, nhóm cơ ở mặt sau cánh tay. Đây là một trong những cách đơn giản nhất để tập riêng cơ tam đầu."}}, {"@type": "Question", "name": "Tập tay sau với cáp nên dùng dây thừng hay thanh?", "acceptedAnswer": {"@type": "Answer", "text": "Thanh thẳng hoặc thanh chữ V cho phép kéo nặng hơn một chút; dây thừng cho phép hai tay tách ra ở cuối để duỗi thẳng trọn vẹn hơn. Cả hai đều phát triển cơ tam đầu."}}, {"@type": "Question", "name": "Tại sao tập pushdown lại thấy mỏi vai?", "acceptedAnswer": {"@type": "Answer", "text": "Thường do khuỷu tay di chuyển tới lui, biến bài tập thành động tác đẩy. Hãy ép khuỷu tay sát hai bên người và giảm tạ."}}]}</script>
-<script defer src="/exercises/assets/app.js?v=12"></script>
+<script defer src="/exercises/assets/app.js?v=13"></script>
 </head>
 <body>
 <header class="site-head"><div class="wrap">
@@ -70,7 +70,7 @@
   <div class="ex-grid">
     <div class="ex-stage">
       <div class="viewer">
-  <model-viewer src="/exercises/rope-pushdown/musq-rope-pushdown.glb" poster="/exercises/rope-pushdown/poster.webp" alt="Mô hình 3D bài Rope Pushdown, các cơ hoạt động được tô màu cam" camera-controls touch-action="pan-y" disable-zoom autoplay camera-orbit="34deg 75deg auto" max-camera-orbit="auto 98deg auto" interaction-prompt="none" shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" tone-mapping="neutral" loading="eager"></model-viewer>
+  <model-viewer src="/exercises/rope-pushdown/musq-rope-pushdown.glb" poster="/exercises/rope-pushdown/poster.webp" alt="Mô hình 3D bài Rope Pushdown, các cơ hoạt động được tô màu cam" camera-controls touch-action="pan-y" disable-zoom autoplay camera-orbit="80deg 75deg auto" max-camera-orbit="auto 98deg auto" interaction-prompt="none" shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" tone-mapping="neutral" loading="eager"></model-viewer>
   <div class="flat"><img src="/exercises/rope-pushdown/poster.webp" alt="Mô hình 3D bài Rope Pushdown, các cơ hoạt động được tô màu cam" width="960" height="960"><button class="ctl" type="button" data-act="3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="M4 7l8 4.2L20 7M12 11.2V21"/></svg>Xem 3D</button></div>
   <span class="chip">3D · kéo để xoay</span>
   <span class="wordmark mark" aria-hidden="true"></span>
@@ -104,7 +104,7 @@
       </section>
       <section class="section" aria-labelledby="how">
         <h2 id="how">Cách tập Rope Pushdown</h2>
-        <ol class="steps"><li>Gắn dây thừng vào ròng rọc cao, mỗi tay cầm một đầu dây và bước lại gần cột tạ.</li>
+        <ol class="steps"><li>Gắn dây thừng vào ròng rọc cao, mỗi tay cầm một đầu dây và đứng cách cột tạ khoảng 30 cm.</li>
 <li>Gập hông hơi nghiêng người ra trước, hai chân bám chắc sàn, vai hạ xuống.</li>
 <li>Bắt đầu với khuỷu tay gập và ép sát hai bên người, bàn tay ở khoảng ngang ngực.</li>
 <li>Ấn dây xuống bằng cách duỗi khuỷu tay; chỉ có cẳng tay chuyển động.</li>
@@ -119,7 +119,7 @@
   <p>Vai giữ cố định để hai tay làm việc.</p>
   <div class="rows">
     <div class="row why"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg><p><b>Vì sao quan trọng</b>Cuộn vai ra trước và chồm người lên tay cầm sẽ để trọng lượng cơ thể ấn nó xuống.</p></div>
-    <div class="row bad"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1"/></svg><p><b>Lỗi thường gặp</b>Khom người trên tay cầm và nhún vai lên.</p></div>
+    <div class="row bad"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1"/></svg><p><b>Lỗi thường gặp</b>Khom người trên dây và nhún vai lên.</p></div>
     <div class="row good"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.4 2.4 4.6-5"/></svg><p><b>Làm đúng</b>Giữ ngực mở, vai hạ và kéo ra sau.</p></div>
   </div>
 </article>
@@ -128,7 +128,7 @@
   <p>Khuỷu tay ghim cố định; chỉ cẳng tay di chuyển.</p>
   <div class="rows">
     <div class="row why"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg><p><b>Vì sao quan trọng</b>Khuỷu tay ghim cố định khiến duỗi khuỷu là chuyển động duy nhất, nhờ đó cơ tam đầu cánh tay di chuyển mức tạ; khuỷu tay trôi ra trước sẽ kéo cơ lưng rộng, cơ ngực và cơ vai vào cuộc.</p></div>
-    <div class="row bad"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1"/></svg><p><b>Lỗi thường gặp</b>Khuỷu tay nhấc lên và mở ra phía trước khi tay cầm đi lên.</p></div>
+    <div class="row bad"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1"/></svg><p><b>Lỗi thường gặp</b>Khuỷu tay nhấc lên và trôi ra phía trước khi dây đi lên.</p></div>
     <div class="row good"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.4 2.4 4.6-5"/></svg><p><b>Làm đúng</b>Khép khuỷu tay sát hai bên thân và giữ nguyên ở đó suốt cả hiệp.</p></div>
   </div>
 </article>
@@ -155,7 +155,7 @@
   <p>Nền đứng vững giữ cơ thể không tham gia vào động tác.</p>
   <div class="rows">
     <div class="row why"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg><p><b>Vì sao quan trọng</b>Thế đứng rộng bằng hông với gối hơi chùng tạo nền tảng vững chắc, nhờ đó cơ tam đầu làm việc với toàn bộ mức tạ.</p></div>
-    <div class="row bad"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1"/></svg><p><b>Lỗi thường gặp</b>Đứng quá sát cột tạ khiến người lắc lư theo mỗi lần.</p></div>
+    <div class="row bad"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 2.5 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1"/></svg><p><b>Lỗi thường gặp</b>Đứng chụm chân và khóa gối khiến người lắc lư theo mỗi lần.</p></div>
     <div class="row good"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.4 2.4 4.6-5"/></svg><p><b>Làm đúng</b>Đứng rộng bằng hông, cách cột tạ khoảng 30 cm, gối hơi gập.</p></div>
   </div>
 </article></div>
@@ -197,7 +197,7 @@
     <div class="group-head"><h2 id="more">Bài tập tay khác</h2><a href="/vi/#arms" class="btn small ghost">Tất cả bài tay</a></div>
     <div class="cards"><a class="card" href="/vi/exercises/dumbbell-curl/"><div class="pic"><img src="/exercises/dumbbell-curl/card.webp" alt="Mô hình 3D Dumbbell Curl" width="480" height="480" loading="lazy" decoding="async"></div><div class="meta"><strong>Dumbbell Curl</strong><span>Tạ đơn · Cơ bản</span></div></a><a class="card" href="/vi/exercises/hammer-curl/"><div class="pic"><img src="/exercises/hammer-curl/card.webp" alt="Mô hình 3D Alternating Hammer Curl" width="480" height="480" loading="lazy" decoding="async"></div><div class="meta"><strong>Alternating Hammer Curl</strong><span>Tạ đơn · Cơ bản</span></div></a><a class="card" href="/vi/exercises/skull-crusher/"><div class="pic"><img src="/exercises/skull-crusher/card.webp" alt="Mô hình 3D Skull Crusher" width="480" height="480" loading="lazy" decoding="async"></div><div class="meta"><strong>Skull Crusher</strong><span>Thanh ez · Trung cấp</span></div></a><a class="card" href="/vi/exercises/overhead-triceps-extension/"><div class="pic"><img src="/exercises/overhead-triceps-extension/card.webp" alt="Mô hình 3D Dumbbell Overhead Triceps Extension" width="480" height="480" loading="lazy" decoding="async"></div><div class="meta"><strong>Dumbbell Overhead Triceps Extension</strong><span>Tạ đơn · Cơ bản</span></div></a></div>
     <p class="lib-more">Hướng dẫn 3D khác: <a href="/vi/exercises/barbell-bench-press/">Barbell Bench Press</a> · <a href="/vi/exercises/incline-dumbbell-press/">Incline Dumbbell Press</a> · <a href="/vi/exercises/back-squat/">Back Squat</a> · <a href="/vi/exercises/deadlift/">Deadlift</a> · <a href="/vi/exercises/pull-up/">Pull-Up</a> · <a href="/vi/exercises/lat-pulldown/">Lat Pulldown</a> · <a href="/vi/exercises/overhead-press/">Barbell Overhead Press</a> · <a href="/vi/exercises/lateral-raise/">Dumbbell Lateral Raise</a> · <a href="/vi/exercises/plank/">Plank</a> · <a href="/vi/exercises/hanging-leg-raise/">Hanging Leg Raise</a></p>
-    <p class="lib-more"><a href="/vi/exercises/library/">Xem cả 458 bài tập trong app →</a></p>
+    <p class="lib-more"><a href="/vi/exercises/library/">Xem cả 465 bài tập trong app →</a></p>
   </section>
 </main>
 <footer class="site-foot"><div class="wrap">
