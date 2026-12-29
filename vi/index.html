@@ -36,7 +36,6 @@
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="stylesheet" href="/exercises/assets/style.css?v=16">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/exercises/assets/meshopt_decoder.js' };</script>
 <script>(function () {
   var d = document.documentElement, gpu = false;
@@ -54,7 +53,7 @@
     d.classList.add('gpu');
     var s = document.createElement('script');
     s.type = 'module';
-    s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    s.src = '/exercises/assets/viewer.js?v=16';
     document.head.appendChild(s);
   };
   if (gpu) self.musq3d();
@@ -80,7 +79,7 @@
       <div class="stats"><a href="/vi/exercises/library/"><strong>486</strong><span>bài tập 3D →</span></a><a href="/vi/foundations/"><strong>10</strong><span>chuyển động cơ bản qua X-quang →</span></a><a href="/vi/stretches/"><strong>58</strong><span>bài giãn cơ và khởi động →</span></a></div>
     </div>
     <div class="hero-phone"><div class="device live"><div class="screen"><img class="shot" src="/exercises/assets/app/vi-lift.webp" alt="MUSQ trên iPhone: Back Squat" width="620" height="1348" fetchpriority="high"><div class="viewer stage" style="left:2.488%;top:13.692%;width:95.025%;height:74.333%">
-      <model-viewer src="/exercises/back-squat/musq-back-squat.glb" alt="Mô hình 3D bài Back Squat, các cơ hoạt động được tô màu cam" camera-controls touch-action="pan-y" disable-zoom disable-pan autoplay camera-orbit="57.3deg 82deg 4.95m" camera-target="0.02m 0.93m 0.07m" field-of-view="19.7deg" max-camera-orbit="auto 98deg auto" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" tone-mapping="neutral" loading="eager" data-skin="FF_Highlight_Adductors_L"><span class="pin" slot="hotspot-bar" data-surface="109 0 898 896 895 0.359 0.498 0.142"></span><span class="pin" slot="hotspot-shelf" data-surface="36 0 3734 3797 3733 0.535 0.309 0.157"></span><span class="pin" slot="hotspot-brace" data-surface="34 0 111 99 98 0.228 0.039 0.734"></span><span class="pin" slot="hotspot-knee" data-surface="76 0 711 714 716 0.120 0.085 0.795"></span><span class="pin" slot="hotspot-depth" data-surface="5 0 5776 4712 5777 0.257 0.646 0.097"></span><span class="pin" slot="hotspot-drive" data-surface="4 5 216 190 191 0.206 0.581 0.214"></span></model-viewer>
+      <model-viewer src="/exercises/assets/m/e2eba7a166dadd75.bin" alt="Mô hình 3D bài Back Squat, các cơ hoạt động được tô màu cam" camera-controls touch-action="pan-y" disable-zoom disable-pan autoplay camera-orbit="57.3deg 82deg 4.95m" camera-target="0.02m 0.93m 0.07m" field-of-view="19.7deg" max-camera-orbit="auto 98deg auto" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" tone-mapping="neutral" loading="eager" data-skin="FF_Highlight_Adductors_L"><span class="pin" slot="hotspot-bar" data-surface="109 0 898 896 895 0.359 0.498 0.142"></span><span class="pin" slot="hotspot-shelf" data-surface="36 0 3734 3797 3733 0.535 0.309 0.157"></span><span class="pin" slot="hotspot-brace" data-surface="34 0 111 99 98 0.228 0.039 0.734"></span><span class="pin" slot="hotspot-knee" data-surface="76 0 711 714 716 0.120 0.085 0.795"></span><span class="pin" slot="hotspot-depth" data-surface="5 0 5776 4712 5777 0.257 0.646 0.097"></span><span class="pin" slot="hotspot-drive" data-surface="4 5 216 190 191 0.206 0.581 0.214"></span></model-viewer>
       <svg class="leaders" aria-hidden="true"></svg><div class="tips" aria-hidden="true"><span class="tip trailing" data-pin="bar" data-x="0.492" data-y="0.14">Tạ trên cơ thang</span><span class="tip trailing" data-pin="shelf" data-x="0.586" data-y="0.429">Nắm chặt, hạ khuỷu tay</span><span class="tip trailing" data-pin="brace" data-x="0.682" data-y="0.64">Gồng chặt cơ lõi</span><span class="tip leading" data-pin="knee" data-x="0.335" data-y="0.827">Gối theo mũi chân</span><span class="tip trailing" data-pin="depth" data-x="0.594" data-y="0.76">Hạ hông ngang gối</span><span class="tip trailing" data-pin="drive" data-x="0.638" data-y="0.88">Cả bàn chân bám sàn</span></div>
       <div class="ui-legend" aria-hidden="true"><span class="primary"><b>Cơ tứ đầu đùi · Cơ mông lớn</b> CHÍNH</span><span class="secondary"><b>Cơ dựng sống</b> PHỤ</span></div>
       <button class="ui-eye" type="button" data-act="tips" aria-pressed="true" aria-label="Hiện hoặc ẩn các lưu ý"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 10S5 4.8 10 4.8 17.8 10 17.8 10 15 15.2 10 15.2 2.2 10 2.2 10z"/><circle cx="10" cy="10" r="2.3"/></svg></button>

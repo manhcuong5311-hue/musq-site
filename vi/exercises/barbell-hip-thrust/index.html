@@ -36,7 +36,6 @@
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="stylesheet" href="/exercises/assets/style.css?v=16">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/exercises/assets/meshopt_decoder.js' };</script>
 <script>(function () {
   var d = document.documentElement, gpu = false;
@@ -54,7 +53,7 @@
     d.classList.add('gpu');
     var s = document.createElement('script');
     s.type = 'module';
-    s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    s.src = '/exercises/assets/viewer.js?v=16';
     document.head.appendChild(s);
   };
   if (gpu) self.musq3d();
@@ -75,7 +74,7 @@
   <div class="ex-grid">
     <div class="ex-stage">
       <div class="viewer">
-  <model-viewer src="/exercises/barbell-hip-thrust/musq-barbell-hip-thrust.glb" poster="/exercises/barbell-hip-thrust/poster.webp" alt="Mô hình 3D bài Barbell Hip Thrust, các cơ hoạt động được tô màu cam" camera-controls touch-action="pan-y" disable-zoom autoplay camera-orbit="40deg 75deg auto" max-camera-orbit="auto 98deg auto" interaction-prompt="none" shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" tone-mapping="neutral" loading="eager"></model-viewer>
+  <model-viewer src="/exercises/assets/m/133e2b3c4d4445b9.bin" poster="/exercises/barbell-hip-thrust/poster.webp" alt="Mô hình 3D bài Barbell Hip Thrust, các cơ hoạt động được tô màu cam" camera-controls touch-action="pan-y" disable-zoom autoplay camera-orbit="40deg 75deg auto" max-camera-orbit="auto 98deg auto" interaction-prompt="none" shadow-intensity="1" shadow-softness="0.9" exposure="1.05" environment-image="neutral" tone-mapping="neutral" loading="eager"></model-viewer>
   <div class="flat"><img src="/exercises/barbell-hip-thrust/poster.webp" alt="Mô hình 3D bài Barbell Hip Thrust, các cơ hoạt động được tô màu cam" width="960" height="960"><button class="ctl" type="button" data-act="3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="M4 7l8 4.2L20 7M12 11.2V21"/></svg>Xem 3D</button></div>
   <span class="chip">3D · kéo để xoay</span>
   <span class="wordmark mark" aria-hidden="true"></span>
