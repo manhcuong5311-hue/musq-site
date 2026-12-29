@@ -1,88 +1,85 @@
-// MUSQ exercise guide: waitlist, 3D viewer controls, the phones, the x-ray films and the stretches.
+// MUSQ exercise guide: the Android waitlist, 3D viewer controls, the phones, the x-ray films and the stretches.
 (() => {
   const root = document.documentElement;
-  const ENDPOINT = root.dataset.waitlist;
-  const SHEET = root.dataset.sheet;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
-  const owner = store.get('musq_owner') === '1';
   // Nothing starts to move by itself for people who asked for less motion or less data.
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
 
-  // ---- waitlist count: the public sees only the number ----
-  function showCount(n) {
+  // ---- waitlist (android_page.py): the public sees only how many people wait. Each list has a name, '' is October's ----
+  const ENDPOINT = root.dataset.waitlist;
+  const lastCount = (list) => `musq_waiting_${list}`;
+  function showCount(list, n) {
     document.querySelectorAll('[data-count]').forEach((el) => {
-      el.hidden = false;
-      el.textContent = '';
-      if (n > 0) {
-        const b = document.createElement('strong');
-        b.textContent = n.toLocaleString('en-US');
-        el.append(b, n === 1 ? ' lifter on the waitlist' : ' lifters on the waitlist');
-      } else {
-        el.append('Be the first on the waitlist');
-      }
-      if (owner && SHEET) {
+      if (el.dataset.count !== list) return;
+      const [before, after] = (n === 1 ? el.dataset.one : el.dataset.many).split('%');
+      const b = document.createElement('strong');
+      b.textContent = n.toLocaleString(root.lang);
+      el.replaceChildren(...(n > 0 ? [before, b, after] : [el.dataset.none]));
+      // Only on the owner's own devices, switched on at /waitlist/ (which has a button instead). The sheet opens for nobody else.
+      const sheet = store.get('musq_sheet');
+      if (sheet && !document.querySelector('[data-owner-switch]')) {
         const a = document.createElement('a');
-        a.href = SHEET; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = 'View emails';
+        a.href = sheet; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Xem email';
         el.append(' · ', a);
       }
     });
   }
-  if (ENDPOINT && document.querySelector('[data-count]')) {
-    fetch(ENDPOINT).then((r) => r.json()).then((d) => showCount(d.count || 0)).catch(() => {});
-  }
-
-  // ---- waitlist form ----
-  if (store.get('musq_joined') === '1') {
-    document.querySelectorAll('form[data-waitlist]').forEach((f) => {
-      f.classList.add('wl-done');
-      const m = f.querySelector('.wl-msg');
-      if (m) { m.className = 'wl-msg ok'; m.textContent = "You're on the waitlist. We'll email you when MUSQ launches."; }
+  const askCount = (list) => fetch(ENDPOINT + (list ? `?list=${list}` : '')).then((r) => r.json()).then((d) => {
+    if (!Number.isInteger(d.count)) return;
+    store.set(lastCount(list), d.count);
+    showCount(list, d.count);
+  }).catch(() => {});
+  if (ENDPOINT) {
+    new Set([...document.querySelectorAll('[data-count]')].map((el) => el.dataset.count)).forEach((list) => {
+      // The answer takes a second or two: until then the number of the last visit.
+      const known = store.get(lastCount(list));
+      if (known !== null) showCount(list, +known);
+      askCount(list);
     });
   }
+
   document.querySelectorAll('form[data-waitlist]').forEach((form) => {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const msg = form.querySelector('.wl-msg');
-      const btn = form.querySelector('button');
+    const say = form.dataset, list = say.waitlist, joined = `musq_joined_${list}`;
+    const msg = form.querySelector('.wl-msg');
+    const btn = form.querySelector('[type="submit"]');
+    const done = (on) => form.classList.toggle('wl-done', on);
+    const wrong = () => { msg.textContent = say.wrong; form.email.setAttribute('aria-invalid', 'true'); form.email.focus(); };
+    const clear = () => { msg.textContent = ''; form.email.removeAttribute('aria-invalid'); };
+    form.noValidate = true;
+    done(store.get(joined) === '1');
+    form.email.addEventListener('input', clear);
+    form.querySelector('[data-again]').addEventListener('click', () => { done(false); form.reset(); form.email.focus(); });
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
       const email = form.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        msg.className = 'wl-msg err';
-        msg.textContent = 'Please enter a valid email address.';
-        form.email.focus();
-        return;
-      }
-      btn.disabled = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { wrong(); return; }
+      clear();
       const label = btn.textContent;
-      btn.textContent = 'Joining…';
+      btn.disabled = true;
+      btn.textContent = say.busy;
       try {
         const res = await fetch(ENDPOINT, {
           method: 'POST',
-          body: JSON.stringify({ email, website: form.website.value, page: location.pathname }),
+          body: JSON.stringify({ list, email, test: form.test.checked, wl_b: form.wl_b.value, page: location.pathname, lang: root.lang }),
+          signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined,  // a line that hangs instead of failing gets the same words
         });
         const d = await res.json();
-        if (!d.ok) throw new Error(d.error || 'failed');
-        store.set('musq_joined', '1');
-        document.querySelectorAll('form[data-waitlist]').forEach((f) => f.classList.add('wl-done'));
-        document.querySelectorAll('.wl-msg').forEach((m) => {
-          m.className = 'wl-msg ok';
-          m.textContent = d.already
-            ? "You're already on the waitlist. We'll email you when MUSQ launches."
-            : "You're on the waitlist! We'll email you when MUSQ launches.";
-        });
-        showCount(d.count || 0);
+        if (d.ok) {
+          store.set(joined, '1');
+          done(true);
+          form.querySelector('.wl-ok').focus({ preventScroll: true });  // the button that had it is gone, and it is read aloud
+          askCount(list);
+        } else if (d.error === 'invalid') wrong();
+        else msg.textContent = say.failed;
       } catch (err) {
-        msg.className = 'wl-msg err';
-        msg.textContent = err.message === 'invalid'
-          ? 'Please enter a valid email address.'
-          : 'Something went wrong. Please try again in a moment.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = label;
+        msg.textContent = say.failed;
       }
+      btn.disabled = false;
+      btn.textContent = label;
     });
   });
 
@@ -365,8 +362,10 @@
   // ---- owner switch on /waitlist/ ----
   const sw = document.querySelector('[data-owner-switch]');
   if (sw) {
-    sw.checked = owner;
-    sw.addEventListener('change', () => { store.set('musq_owner', sw.checked ? '1' : '0'); location.reload(); });
+    const sheet = document.querySelector('[data-sheet]').href;
+    if (store.get('musq_owner') === '1') { store.set('musq_sheet', sheet); store.set('musq_owner', ''); }  // how the switch was kept until 2026-12-29
+    sw.checked = !!store.get('musq_sheet');
+    sw.addEventListener('change', () => { store.set('musq_sheet', sw.checked ? sheet : ''); location.reload(); });
   }
 })();
 

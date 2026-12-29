@@ -245,26 +245,55 @@ html:not(.gpu) .viewer .loading { display: none; }
 .waitlist h2 { max-width: 18ch; }
 .waitlist p.lead { max-width: 52ch; }
 @media (min-width: 960px) { .waitlist.wide { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 48px; } }
-.wl-form { display: grid; gap: 12px; }
+.wl-act { display: grid; gap: 14px; }
+.other { display: inline-block; justify-self: center; padding: 6px 0; font-size: 14px; color: var(--text-2); }
+.other:hover { color: var(--text); }
+.hero .other { margin-top: 10px; }
+/* What leads to the app: the App Store or, on an Android phone, the waitlist. build_site.head() names the phone on <html>. */
+html:not(.android) .get-android, .android .get-ios, .android .get-other, .iphone .get-other { display: none; }
+
+/* The form of /android/ (android_page.py, app.js). */
+.wl-form { display: grid; gap: 14px; max-width: 480px; }
 .wl-field { display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line-2); }
 .wl-field input {
-  flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 0; border-radius: 999px;
+  flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 0; border-radius: 999px;
   background: transparent; color: var(--text); font: 16px var(--sans);
 }
 .wl-field input::placeholder { color: #7c828a; }
 .wl-field input:focus { outline: none; }
+.wl-field .btn { flex: none; height: 48px; }
+.wl-field .btn:disabled { opacity: .6; cursor: default; transform: none; }
 .wl-field:focus-within { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.wl-field:has([aria-invalid]) { box-shadow: inset 0 0 0 1px var(--fault); }
 .wl-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-@media (max-width: 420px) { .wl-field { flex-direction: column; border-radius: 22px; } .wl-field .btn { width: 100%; } }
-.wl-count { font-size: 14.5px; color: var(--text-2); display: flex; align-items: center; gap: 8px; min-height: 22px; }
-.wl-count strong { color: var(--text); font-variant-numeric: tabular-nums; }
-.wl-count::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 10px var(--good); }
+@media (max-width: 520px) { .wl-field { flex-direction: column; border-radius: 28px; } .wl-field input { flex: none; } .wl-field .btn { width: 100%; } }
+.wl-count { display: flex; align-items: center; gap: 9px; min-height: 28px; font-size: 16px; color: var(--text-2); transition: opacity .3s ease; }
+.wl-count:empty { opacity: 0; }
+.wl-count strong { font-size: 22px; line-height: 1; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+.wl-count::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 10px var(--good); }
 .wl-count a { color: var(--muted); font-size: 13px; }
-.wl-msg { font-size: 14.5px; min-height: 0; }
-.wl-msg.ok { color: var(--good); }
-.wl-msg.err { color: var(--fault); }
-.wl-fine { font-size: 12.5px; color: var(--muted); }
-.wl-done .wl-field { display: none; }
+.wl-msg { font-size: 14.5px; color: var(--fault); }
+.wl-msg:empty { display: none; }
+.wl-test { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 10px; font-size: 15px; line-height: 1.45; color: var(--text-2); cursor: pointer; }
+.wl-test input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--good); cursor: pointer; }
+.wl-test small { grid-column: 2; font-size: 13px; color: var(--muted); }
+.wl-fine { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.wl-ok { display: none; grid-template-columns: 30px minmax(0, 1fr); gap: 8px 12px; padding: 18px 20px; border-radius: 22px; background: rgba(69, 196, 107, .1); box-shadow: inset 0 0 0 1px rgba(69, 196, 107, .34); color: var(--text-2); }
+.wl-ok:focus { outline: none; }
+.wl-ok svg { width: 28px; height: 28px; color: var(--good); }
+.wl-ok b { display: block; font-size: 18px; color: var(--text); }
+.wl-ok button { grid-column: 2; justify-self: start; padding: 4px 0; border: 0; background: none; color: var(--muted); font: 14px var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.wl-done .wl-ok { display: grid; }
+.wl-done :is(.wl-field, .wl-test, .wl-msg) { display: none; }
+
+/* What an Android phone can open today. */
+.starts { display: grid; gap: 14px; }
+.start { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: transform .2s ease, border-color .2s ease; }
+.start:hover { transform: translateY(-3px); border-color: var(--line-2); }
+.start .clip { margin: 0; aspect-ratio: 1; border-radius: 14px; }
+.start .words { display: grid; gap: 4px; padding-right: 8px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.start strong { font-size: 18px; line-height: 1.2; letter-spacing: -.015em; color: var(--text); }
+@media (min-width: 860px) { .starts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .start { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0; padding: 0; overflow: hidden; } .start .clip { aspect-ratio: 5 / 4; border-radius: 0; } .start .words { padding: 18px 20px 22px; font-size: 15px; } .start strong { font-size: 21px; } }
 
 /* ---------- features ---------- */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
@@ -349,11 +378,18 @@ html:not(.gpu) .viewer .loading { display: none; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; }
 /* On a phone the app comes right after the words, the numbers under it. */
 @media (max-width: 959px) { .hero { display: flex; flex-direction: column; gap: 0; } .hero > div:first-child { display: contents; } .hero .hero-phone { order: 1; margin-top: 34px; } .hero .stats { order: 2; justify-content: center; margin-top: 30px; } }
-@media (max-width: 560px) { .hero .cta .ghost { display: none; } .hero .lead { margin: 14px 0 20px; font-size: 16.5px; } .hero .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .hero .stats span { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; } }
+@media (max-width: 560px) { .hero .cta .ghost { display: none; } .hero .lead { margin: 14px 0 20px; font-size: 16.5px; } .hero .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .hero .stats a { grid-template-columns: minmax(0, 1fr); } .hero .stats span { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; } }
 .hero-phone { display: grid; justify-items: center; position: relative; }
 .hero-phone::before { content: ""; position: absolute; inset: 4% 0 12%; background: radial-gradient(56% 50% at 50% 50%, rgba(125, 214, 154, .22), transparent 72%); pointer-events: none; }
 .hero-phone .device { --w: min(336px, 82vw); }
 .hero-phone .viewer-note { position: relative; margin-top: 18px; }
+/* Three phones side by side, the middle one in front; the outer ones may run off a narrow screen. */
+.hero-phone.trio { --w: min(270px, 50vw); margin-inline: -20px; padding-top: 22px; overflow: hidden; }
+.hero-phone.trio .device { --w: inherit; grid-area: 1 / 1; }
+@media (min-width: 960px) and (max-width: 1240px) { .hero-phone.trio { --w: 21.6vw; } }
+.trio .device:nth-child(1) { transform: translate(-54%, 3%) rotate(-7deg) scale(.84); }
+.trio .device:nth-child(2) { z-index: 1; }
+.trio .device:nth-child(3) { transform: translate(54%, 3%) rotate(7deg) scale(.84); }
 .guides { scroll-margin-top: 78px; }
 .guides + .section { margin-top: 28px; }
 .group-head h3 { font-size: 24px; letter-spacing: -.02em; }
