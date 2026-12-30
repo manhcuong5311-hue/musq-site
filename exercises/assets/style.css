@@ -551,6 +551,9 @@ html:not(.android) .get-android, .android .get-ios, .android .get-other, .iphone
 .lesson.stretch .lesson-text > h2 { margin: 30px 0 14px; font-size: 24px; }
 .lesson.stretch .lesson-text > p { color: var(--text-2); }
 .lesson.stretch .facts { margin-top: 0; }
+/* What people call a stretch in the page's language, under the app's English name. */
+.said { display: block; margin-top: 10px; font-size: .5em; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--text-2); }
+.move .said { margin-top: 5px; font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: 0; }
 .pager { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 52px; }
 .pager a { flex: 1 1 260px; display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); text-decoration: none; transition: border-color .2s ease; }
 .pager a:hover { border-color: var(--line-2); }
